@@ -27,8 +27,8 @@ function selectOptions(element, options) {
 }
 function setupTrack() {
     const groups = new Set(data[task.value].rows.map((entry) => entry[1]));
-    const names = {"Main":"Main (video frames only)", "+add":"+add (includes training stills)", "Legacy s1.2 +add":"Legacy s1.2 +add"};
-    const preferred = ["Main", "+add", "Legacy s1.2 +add", "Temporal reference", "Image reference", "External run", "RipVIS training reference"];
+    const names = {"Main":"Main (video frames only)", "+add":"+add (includes training stills)", "Earlier protocol + additional stills":"Earlier protocol + additional stills"};
+    const preferred = ["Main", "+add", "Earlier protocol + additional stills", "Temporal reference", "Image reference", "External run", "RipVIS training reference"];
     const ordering = [...preferred.filter((g) => groups.has(g)), ...[...groups].filter((g) => !preferred.includes(g))];
     selectOptions(protocol, ordering.map((g) => [g, names[g] || g]));
     sortIndex = 0;
@@ -107,7 +107,7 @@ download.addEventListener("click", () => {
 task.addEventListener("change", setupTrack);
 protocol.addEventListener("change", () => { sortIndex = 0; ascending = false; render(); });
 search.addEventListener("input", render);
-fetch("./results.json").then((response) => {
+fetch("./results.json?v=public").then((response) => {
     if (!response.ok) throw new Error("Missing leaderboard data");
     return response.json();
 }).then((results) => {

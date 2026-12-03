@@ -7,9 +7,9 @@
   <meta name="theme-color" content="#f6f7f3">
   <title>RipBench · A six-task benchmark for rip currents</title>
   <link rel="preload" href="./assets/figure1-birdseye.webp" as="image" type="image/webp">
-  <link rel="stylesheet" href="./ripbench-v2.css">
+  <link rel="stylesheet" href="./ripbench-v2.css?v=public">
   <link rel="stylesheet" href="./citations.css">
-  <script defer src="./benchmark.js"></script>
+  <script defer src="./benchmark.js?v=public"></script>
   <script defer src="./citations.js"></script>
   <script defer src="./examples.js"></script>
 </head>
@@ -85,12 +85,12 @@
       <div><strong>304</strong><span>coastal videos</span></div>
       <div><strong>51,011</strong><span>annotated frames</span></div>
       <div><strong>4</strong><span>camera viewpoints</span></div>
-      <div><strong>6</strong><span>tasks on one shared split</span></div>
+      <div><strong>6</strong><span>benchmark tasks</span></div>
     </section>
         <section id="leaderboard" class="section">
             <p class="section-kicker">Published baselines</p>
             <h2>Leaderboard &amp; model catalog</h2>
-            <p>Compare 162 published configurations on the s1.3 test split, including the supplementary video runs. Each task has its own ranking. Community submissions are not open.</p>
+            <p>Compare 162 published configurations from the paper, including the supplementary video runs. Each task has its own ranking. Community submissions are not open.</p>
             <div class="leader-controls">
                 <label for="track">Task <select id="track"></select></label>
                 <label for="protocol">Training protocol <select id="protocol"></select></label>
@@ -110,14 +110,8 @@
 
         <section id="dataset" class="section">
             <p class="section-kicker">Dataset &amp; protocol</p>
-            <h2>Dataset and evaluation protocol</h2>
-            <p>The <a href="https://huggingface.co/datasets/Irikos/RipBench">RipBench v1.2.2 release</a> contains 303,491 video frames in total, with 51,011 sampled and annotated across all six tasks. The release includes videos, sampled frames, train and validation annotations, split lists, metadata and local evaluation tools. The test frames are public; the test annotations are withheld. The base license is CC BY-NC 4.0; see the dataset card for per-item terms.</p>
-            <dl class="split-summary">
-                <div><dt>Train</dt><dd>165 videos · 31,083 annotated frames</dd></div>
-                <div><dt>Validation</dt><dd>68 videos · 10,369 annotated frames</dd></div>
-                <div><dt>Test</dt><dd>71 videos · 9,559 annotated frames</dd></div>
-            </dl>
-            <p class="note">Split s1.3 separates videos, not frames. The optional 3,773 training stills are not included in the counts above and are reported separately in the results. Choose checkpoints and operating thresholds on validation, not test.</p>
+            <h2>Dataset and evaluation tools</h2>
+            <p>The <a href="https://huggingface.co/datasets/Irikos/RipBench">RipBench v1.2.2 release</a> contains 303,491 video frames in total, with 51,011 sampled and annotated across all six tasks. The release includes videos, sampled frames, annotations, metadata and local evaluation tools. The base license is CC BY-NC 4.0; see the dataset card for per-item terms.</p>
             <a href="https://huggingface.co/datasets/Irikos/RipBench#evaluation">Read the dataset and evaluation instructions</a>
         </section>
 
@@ -125,8 +119,8 @@
         <section id="submissions" class="section submission">
             <p class="section-kicker">Community evaluation</p>
             <h2>Submissions are not open yet</h2>
-            <p>For now, use the released evaluation tooling on validation. A future submission track will have its own rules and rankings. The paper baseline results above remain available for reference.</p>
-            <a href="https://huggingface.co/datasets/Irikos/RipBench#evaluation">Get started on the validation split</a>
+            <p>For now, use the evaluation tools available with the dataset. A future submission track will have its own rules and rankings. The paper baseline results above remain available for reference.</p>
+            <a href="https://huggingface.co/datasets/Irikos/RipBench#evaluation">Read the evaluation guide</a>
         </section>
 
     <section id="cite" class="section citations" aria-labelledby="cite-title">

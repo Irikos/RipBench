@@ -67,10 +67,6 @@ figcaption a {color:var(--glow);white-space:nowrap;}
 .section p:not(.section-kicker) {margin:0 0 10px;color:var(--muted);}
 .section p.board-source {margin:12px 0 0;}
 .section.submission {background:#e8f3ed;}
-.split-summary {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0;}
-.split-summary div {background:#edf5ee;padding:10px 13px;border-radius:8px;}
-.split-summary dt {font-weight:750;}
-.split-summary dd {margin:0;font-size:.88rem;}
 .leader-controls {display:grid;grid-template-columns:1.15fr 1fr 1.15fr auto;gap:12px;align-items:end;margin:20px 0 12px;}
 .leader-controls label {display:grid;gap:4px;font-size:.83rem;font-weight:750;}
 .note {font-size:.88rem;}
@@ -85,7 +81,7 @@ tr:last-child td,tr:last-child th[scope="row"] {border-bottom:0;}
 footer {display:flex;align-items:center;justify-content:space-between;gap:8px 18px;flex-wrap:wrap;padding:16px 0 30px;color:var(--muted);font-size:.85rem;}
 @media(max-width:980px) {.shell{width:min(760px,calc(100% - 40px));}.hero{grid-template-columns:minmax(0,1fr);}.hero__copy{max-width:690px;}.example-name strong{font-size:.88rem;}}
 @media(max-width:700px) {.leader-controls{grid-template-columns:repeat(2,minmax(0,1fr));}.site-nav{padding:9px 0;align-items:flex-start;flex-direction:column;justify-content:center;gap:5px;}.site-nav div{gap:4px 14px;}}
-@media(max-width:520px) {.shell{width:calc(100% - 28px);}.site-nav a{font-size:.82rem;}.hero{padding-top:28px;gap:23px;}.gallery-head{align-items:flex-start;}.example-grid,.metrics{grid-template-columns:repeat(2,minmax(0,1fr));}.split-summary{grid-template-columns:1fr;}.example-name strong{font-size:.76rem;}}
+@media(max-width:520px) {.shell{width:calc(100% - 28px);}.site-nav a{font-size:.82rem;}.hero{padding-top:28px;gap:23px;}.gallery-head{align-items:flex-start;}.example-grid,.metrics{grid-template-columns:repeat(2,minmax(0,1fr));}.example-name strong{font-size:.76rem;}}
 @media(max-width:330px) {.leader-controls{grid-template-columns:1fr;} h1{font-size:3.35rem;}}
 @media(prefers-reduced-motion:reduce) {html{scroll-behavior:auto;}.example{transition:none;}}
 @media(max-width:520px) {.site-nav div {column-gap:11px;}}
