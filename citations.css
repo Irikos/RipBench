@@ -1,0 +1,11 @@
+.citation-main {margin:20px 0 34px;border:1px solid var(--line);border-radius:11px;background:#edf5ee;padding:clamp(12px,2.4vw,25px);min-width:0;}
+.citation-main h3,.related-heading h3 {margin:.3rem 0 .45rem;font-size:clamp(1.05rem,2vw,1.4rem);line-height:1.28;letter-spacing:-.02em;}
+.citations .citation-venue {color:var(--sea);font-size:.77rem;letter-spacing:.035em;font-weight:790;}
+.citation-actions {display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin:15px 0 10px;font-size:.88rem;}
+.citations pre {max-width:100%;margin:12px 0 8px;padding:12px;border:1px solid var(--line);border-radius:7px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--white);font-size:.8rem;}
+.related-heading {display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 16px;margin-bottom:12px;}
+.related-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+.related-card {min-width:0;padding:16px;border:1px solid var(--line);border-radius:8px;}
+.related-card h4 {margin:0 0 6px;line-height:1.3;}
+.citation-details summary {cursor:pointer;font-size:.86rem;color:var(--sea);font-weight:680;}
+@media(max-width:620px) {.related-grid {grid-template-columns:1fr;}}

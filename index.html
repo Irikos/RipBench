@@ -8,14 +8,16 @@
   <title>RipBench · A six-task benchmark for rip currents</title>
   <link rel="preload" href="./assets/figure1-birdseye.webp" as="image" type="image/webp">
   <link rel="stylesheet" href="./ripbench-v2.css">
+  <link rel="stylesheet" href="./citations.css">
   <script defer src="./benchmark.js"></script>
+  <script defer src="./citations.js"></script>
   <script defer src="./examples.js"></script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
   <nav class="site-nav shell" aria-label="Main navigation">
     <a class="brand" href="./" aria-label="RipBench home"><span class="brand-mark" aria-hidden="true">≋</span> RipBench</a>
-    <div><a href="#examples">Examples</a><a href="#leaderboard">Leaderboard</a><a href="#dataset">Dataset</a><a href="#submissions">Submissions</a><a href="https://arxiv.org/abs/2611.15574">Paper</a></div>
+    <div><a href="#examples">Examples</a><a href="#leaderboard">Leaderboard</a><a href="#dataset">Dataset</a><a href="#submissions">Submissions</a><a href="#cite">Cite</a></div>
   </nav>
   <main class="shell" id="content">
     <header class="hero">
@@ -127,11 +129,97 @@
             <a href="https://huggingface.co/datasets/Irikos/RipBench#evaluation">Get started on the validation split</a>
         </section>
 
+    <section id="cite" class="section citations" aria-labelledby="cite-title">
+      <p class="section-kicker">References</p>
+      <h2 id="cite-title">Cite RipBench</h2>
+      <p>If you use the RipBench dataset, protocol, or baselines, please cite the conference paper.</p>
+      <div class="citation-main">
+        <p class="citation-venue">NeurIPS 2026 · Evaluations &amp; Datasets Track</p>
+        <h3>RipBench: A Unified Benchmark for Multi-Level Rip Current Detection, Classification and Segmentation</h3>
+        <p>Andrei Dumitriu, Aakash Ralhan, Florin Miron, Florin Tatui, Radu Tudor Ionescu, Radu Timofte</p>
+        <div class="citation-actions">
+          <button type="button" class="action primary" data-copy="ripbench-bib" hidden>Copy BibTeX</button>
+          <a class="action" href="./ripbench.bib" download>Download .bib</a>
+          <a href="https://openreview.net/forum?id=UL7UbwuqbU">Conference paper</a>
+          <span id="copy-status" role="status"></span>
+        </div>
+        <pre tabindex="0" aria-label="RipBench conference BibTeX"><code id="ripbench-bib">@inproceedings{dumitriu2026ripbench,
+  title={RipBench: A Unified Benchmark for Multi-Level Rip Current Detection, Classification and Segmentation},
+  author={Andrei Dumitriu and Aakash Ralhan and Florin Miron and Florin Tatui and Radu Tudor Ionescu and Radu Timofte},
+  booktitle={The Fortieth Annual Conference on Neural Information Processing Systems Evaluations and Datasets Track},
+  year={2026},
+  url={https://openreview.net/forum?id=UL7UbwuqbU}
+}</code></pre>
+        <p class="note">BibTeX from the official NeurIPS conference record on OpenReview.</p>
+      </div>
+      <div class="related-heading">
+        <div><h3>Suggested reading</h3><p>Earlier work on rip-current benchmarks and challenges. Cite these only if relevant to your work.</p></div>
+        <a href="./related-papers.bib" download>Download related BibTeX</a>
+      </div>
+      <div class="related-grid">
+          <article class="related-card">
+            <p class="citation-venue">NTIRE · CVPR Workshops 2023 · pp. 1261–1271</p>
+            <h4><a href="https://openaccess.thecvf.com/content/CVPR2023W/NTIRE/html/Dumitriu_Rip_Current_Segmentation_A_Novel_Benchmark_and_YOLOv8_Baseline_Results_CVPRW_2023_paper.html">Rip Current Segmentation: A Novel Benchmark and YOLOv8 Baseline Results</a></h4>
+            <p>The initial rip-current segmentation benchmark and YOLOv8 baselines.</p>
+            <details class="citation-details"><summary>Conference BibTeX</summary><pre tabindex="0" aria-label="Rip Current Segmentation: A Novel Benchmark and YOLOv8 Baseline Results BibTeX"><code>@InProceedings{Dumitriu_2023_CVPR,
+    author    = {Dumitriu, Andrei and Tatui, Florin and Miron, Florin and Ionescu, Radu Tudor and Timofte, Radu},
+    title     = {{Rip Current Segmentation: A Novel Benchmark and YOLOv8 Baseline Results}},
+    booktitle = {{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) Workshops}},
+    month     = {June},
+    year      = {2023},
+    pages     = {1261--1271},
+    url       = {https://openaccess.thecvf.com/content/CVPR2023W/NTIRE/html/Dumitriu_Rip_Current_Segmentation_A_Novel_Benchmark_and_YOLOv8_Baseline_Results_CVPRW_2023_paper.html}
+}</code></pre></details>
+          </article>
+          <article class="related-card">
+            <p class="citation-venue">CVPR 2025 · pp. 3427–3437</p>
+            <h4><a href="https://openaccess.thecvf.com/content/CVPR2025/html/Dumitriu_RipVIS_Rip_Currents_Video_Instance_Segmentation_Benchmark_for_Beach_Monitoring_CVPR_2025_paper.html">RipVIS: Rip Currents Video Instance Segmentation Benchmark for Beach Monitoring and Safety</a></h4>
+            <p>The video instance segmentation benchmark that preceded RipBench.</p>
+            <details class="citation-details"><summary>Conference BibTeX</summary><pre tabindex="0" aria-label="RipVIS: Rip Currents Video Instance Segmentation Benchmark for Beach Monitoring and Safety BibTeX"><code>@InProceedings{Dumitriu_2025_CVPR,
+    author    = {Dumitriu, Andrei and Tatui, Florin and Miron, Florin and Ralhan, Aakash and Ionescu, Radu Tudor and Timofte, Radu},
+    title     = {{RipVIS: Rip Currents Video Instance Segmentation Benchmark for Beach Monitoring and Safety}},
+    booktitle = {{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}},
+    month     = {June},
+    year      = {2025},
+    pages     = {3427--3437},
+    url       = {https://openaccess.thecvf.com/content/CVPR2025/html/Dumitriu_RipVIS_Rip_Currents_Video_Instance_Segmentation_Benchmark_for_Beach_Monitoring_CVPR_2025_paper.html}
+}</code></pre></details>
+          </article>
+          <article class="related-card">
+            <p class="citation-venue">AIM · ICCV Workshops 2025 · pp. 5610–5619</p>
+            <h4><a href="https://openaccess.thecvf.com/content/ICCV2025W/AIM/html/Dumitriu_AIM_2025_Rip_Current_Segmentation_RipSeg_Challenge_Report_ICCVW_2025_paper.html">AIM 2025 Rip Current Segmentation (RipSeg) Challenge Report</a></h4>
+            <p>The still-image instance segmentation challenge and its submitted methods.</p>
+            <details class="citation-details"><summary>Conference BibTeX</summary><pre tabindex="0" aria-label="AIM 2025 Rip Current Segmentation (RipSeg) Challenge Report BibTeX"><code>@InProceedings{Dumitriu_2025_ICCV,
+    author    = {Dumitriu, Andrei and Miron, Florin and Tatui, Florin and Ionescu, Radu and Timofte, Radu and Ralhan, Aakash and Vasluianu, Florin-Alexandru and Qian, Shenyang and Harley, Mitchell and Razzak, Imran and Song, Yang and Luo, Pu and Li, Yumei and Xu, Cong and Chai, Jinming and Zhang, Kexin and Jiao, Licheng and Li, Lingling and Yu, Siqi and Zhang, Chao and Song, Kehuan and Liu, Fang and Chen, Puhua and Liu, Xu and Hu, Jin and Xu, Jinyang and Liu, Biao},
+    title     = {{AIM 2025 Rip Current Segmentation (RipSeg) Challenge Report}},
+    booktitle = {{Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV) Workshops}},
+    month     = {October},
+    year      = {2025},
+    pages     = {5610--5619},
+    url       = {https://openaccess.thecvf.com/content/ICCV2025W/AIM/html/Dumitriu_AIM_2025_Rip_Current_Segmentation_RipSeg_Challenge_Report_ICCVW_2025_paper.html}
+}</code></pre></details>
+          </article>
+          <article class="related-card">
+            <p class="citation-venue">NTIRE · CVPR Workshops 2026 · pp. 1784–1795</p>
+            <h4><a href="https://openaccess.thecvf.com/content/CVPR2026W/NTIRE/html/Dumitriu_NTIRE_2026_Rip_Current_Detection_and_Segmentation_RipDetSeg_Challenge_Report_CVPRW_2026_paper.html">NTIRE 2026 Rip Current Detection and Segmentation (RipDetSeg) Challenge Report</a></h4>
+            <p>The follow-up challenge covering both detection and segmentation.</p>
+            <details class="citation-details"><summary>Conference BibTeX</summary><pre tabindex="0" aria-label="NTIRE 2026 Rip Current Detection and Segmentation (RipDetSeg) Challenge Report BibTeX"><code>@InProceedings{Dumitriu_2026_CVPR,
+    author    = {Dumitriu, Andrei and Ralhan, Aakash and Miron, Florin and Tatui, Florin and Ionescu, Radu Tudor and Timofte, Radu and Naeem, Abdullah and Katwal, Anav and Dey, Ayon and Hoque, Md Tamjidul and Shin, Asuka and Shirono, Hiroto and Shigematsu, Kosuke and Mahesh, Gaurav and Nanditha, Anjana and CV, Jiji and Vakhitov, Akbarali and Lee, Sang-Chul and Li, Xinger and Yu, Chun&#x27;an and Chen, Junhao and Yang, Yang and Reddy, Gundluri Yuvateja and Palaram, Harshitha and N, Gejalakshmi and S, Jeevitha and Tu, Jiachen and Xu, Guoyi and Jiang, Yaoxin and Liu, Jiajia and Shi, Yaokun and Tripathi, Amitabh and Mahesh, Modugumudi and Vipparthi, Santosh Kumar and Murala, Subrahmanyam},
+    title     = {{NTIRE 2026 Rip Current Detection and Segmentation (RipDetSeg) Challenge Report}},
+    booktitle = {{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) Workshops}},
+    month     = {June},
+    year      = {2026},
+    pages     = {1784--1795},
+    url       = {https://openaccess.thecvf.com/content/CVPR2026W/NTIRE/html/Dumitriu_NTIRE_2026_Rip_Current_Detection_and_Segmentation_RipDetSeg_Challenge_Report_CVPRW_2026_paper.html}
+}</code></pre></details>
+          </article>
+      </div>
+    </section>
   </main>
   <footer class="shell">
     <a class="brand" href="./">RipBench</a>
     <span>Research benchmark · not a beach safety alerting system</span>
-    <a href="https://arxiv.org/abs/2611.15574">Paper &amp; citation</a>
+    <a href="#cite">Citation</a>
   </footer>
 </body>
 </html>
