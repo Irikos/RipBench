@@ -6,9 +6,16 @@
     <meta name="description" content="RipBench is a unified benchmark for multi-level rip current detection, classification and segmentation, accepted at NeurIPS 2026.">
     <title>RipBench: A Unified Benchmark for Multi-Level Rip Current Detection, Classification and Segmentation</title>
     <link rel="stylesheet" href="./style.css?v=20260518-visual">
+    <link rel="stylesheet" href="./benchmark.css">
+    <script defer src="./benchmark.js"></script>
 </head>
 <body>
-    <header class="hero">
+    <a class="skip" href="#content">Skip to content</a>
+    <nav class="site-nav" aria-label="Main navigation">
+        <a class="brand" href="#top">RipBench</a>
+        <div><a href="#benchmark">Benchmark</a><a href="#dataset">Dataset</a><a href="#leaderboard">Leaderboard &amp; models</a><a href="#submissions">Submissions</a></div>
+    </nav>
+    <header id="top" class="hero">
         <div class="hero__content">
             <p class="eyebrow">Accepted at NeurIPS 2026</p>
             <h1>RipBench</h1>
@@ -18,9 +25,11 @@
                 instance segmentation, semantic segmentation, and panoptic segmentation on the
                 same coastal video corpus.
             </p>
-            <div class="status-card">
-                <span class="status-dot" aria-hidden="true"></span>
-                <span>Accepted at NeurIPS 2026. Benchmark resources will be linked here once approved for public release.</span>
+            <p class="authors">Andrei Dumitriu, Aakash Ralhan, Florin Miron, Florin Tatui, Radu Tudor Ionescu, Radu Timofte</p>
+            <div class="actions">
+                <a class="action primary" href="https://huggingface.co/datasets/Irikos/RipBench">Dataset on Hugging Face</a>
+                <a class="action" href="https://arxiv.org/abs/2611.15574">Read the paper</a>
+                <a class="action" href="#leaderboard">View results</a>
             </div>
         </div>
 
@@ -37,7 +46,7 @@
         </div>
     </header>
 
-    <main>
+    <main id="content">
         <section class="stats" aria-label="Dataset summary">
             <div class="stat">
                 <span class="stat__value">304</span>
@@ -57,7 +66,7 @@
             </div>
         </section>
 
-        <section class="paper-card">
+        <section id="benchmark" class="paper-card">
             <div class="section-heading">
                 <p class="section-kicker">Benchmark Overview</p>
                 <h2>Unified evaluation for beach-safety vision</h2>
@@ -88,9 +97,7 @@
             <p>
                 All tasks are supported with carefully curated annotations and evaluated using both
                 standard and safety-critical metrics, with a focus on the <strong>F<sub>2</sub></strong>
-                score to emphasize recall in this safety-critical setting. RipBench, along with
-                multiple baseline models per task, will be released to support progress in
-                real-world, multi-task vision for beach safety.
+                score to emphasize recall in this safety-critical setting. The benchmark measures offline performance and is not a beach-safety alerting system.
             </p>
         </section>
 
@@ -114,14 +121,44 @@
             </div>
         </section>
 
-        <section class="release-panel">
-            <p class="section-kicker">Release Status</p>
-            <h2>Public release pending approval</h2>
-            <p>
-                RipBench has been accepted at NeurIPS 2026. Dataset downloads, code, pretrained
-                baselines, evaluation scripts, and leaderboards will be linked here once approved
-                for public release. Acceptance does not imply that these resources are available yet.
-            </p>
+        <section id="dataset" class="paper-card">
+            <p class="section-kicker">Dataset &amp; protocol</p>
+            <h2>One split across all six tasks</h2>
+            <p>The <a href="https://huggingface.co/datasets/Irikos/RipBench">RipBench v1.2.2 release</a> includes videos, sampled frames, train and validation annotations, split lists, metadata and local evaluation tools. The test frames are public; the test annotations are withheld. The base license is CC BY-NC 4.0; see the dataset card for per-item terms.</p>
+            <dl class="split-summary">
+                <div><dt>Train</dt><dd>165 videos · 31,083 annotated frames</dd></div>
+                <div><dt>Validation</dt><dd>68 videos · 10,369 annotated frames</dd></div>
+                <div><dt>Test</dt><dd>71 videos · 9,559 annotated frames</dd></div>
+            </dl>
+            <p class="note">Split s1.3 separates videos, not frames. The optional 3,773 training stills are not included in the counts above and are reported separately in the results. Choose checkpoints and operating thresholds on validation, not test.</p>
+            <a href="https://huggingface.co/datasets/Irikos/RipBench#evaluation">Read the dataset and evaluation instructions</a>
+        </section>
+
+        <section id="leaderboard" class="paper-card">
+            <p class="section-kicker">Published results</p>
+            <h2>Leaderboard &amp; model catalog</h2>
+            <p>These are paper baselines on the s1.3 test split, not community submissions. Each task has its own metric and ranking; scores are not comparable across tasks.</p>
+            <div class="leader-controls">
+                <label for="track">Task <select id="track"></select></label>
+                <label for="protocol">Training protocol <select id="protocol"></select></label>
+                <label for="model-search">Find a model <input id="model-search" type="search" placeholder="Search baselines"></label>
+                <button id="export" class="action" type="button" disabled>Download CSV</button>
+            </div>
+            <p class="note" id="track-note"></p>
+            <p class="note">Select a metric to re-sort. FPS figures follow the paper’s measurement settings.</p>
+            <p class="note" id="result-count" role="status"></p>
+            <div class="table-wrap" role="region" aria-label="Baseline results table" tabindex="0">
+                <table id="board"><caption class="sr-only">RipBench published baselines</caption><thead></thead><tbody></tbody></table>
+            </div>
+            <p class="note board-source"><a id="table-source" href="https://arxiv.org/html/2611.15574v1#S5">Source tables in the paper</a>. A listed baseline does not imply its checkpoint is available for download.</p>
+            <noscript><p>JavaScript is required to filter the results. <a href="https://arxiv.org/html/2611.15574v1#S5">View the published tables</a>.</p></noscript>
+        </section>
+
+        <section id="submissions" class="release-panel">
+            <p class="section-kicker">Community evaluation</p>
+            <h2>Submissions are not open yet</h2>
+            <p>For now, use the released evaluation tooling on validation. A future submission track will have its own rules and rankings. The paper baseline results above remain available for reference.</p>
+            <a href="https://huggingface.co/datasets/Irikos/RipBench#evaluation">Get started on the validation split</a>
         </section>
     </main>
 
@@ -131,3 +168,4 @@
     </footer>
 </body>
 </html>
+
