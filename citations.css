@@ -9,3 +9,8 @@
 .related-card h4 {margin:0 0 6px;line-height:1.3;}
 .citation-details summary {cursor:pointer;font-size:.86rem;color:var(--sea);font-weight:680;}
 @media(max-width:620px) {.related-grid {grid-template-columns:1fr;}}
+.quickstart-actions {display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin:12px 0;font-size:.88rem;}
+.quickstart-code {max-width:100%;margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:7px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:#edf5ee;font-size:.82rem;}
+.quickstart-next {margin-top:16px;}
+.quickstart-next summary {font-size:.92rem;}
+.quickstart-next p {margin-top:8px!important;}

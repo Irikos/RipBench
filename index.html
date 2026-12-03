@@ -8,16 +8,16 @@
   <title>RipBench · A six-task benchmark for rip currents</title>
   <link rel="preload" href="./assets/figure1-birdseye.webp" as="image" type="image/webp">
   <link rel="stylesheet" href="./ripbench-v2.css?v=public">
-  <link rel="stylesheet" href="./citations.css">
+  <link rel="stylesheet" href="./citations.css?v=quickstart">
   <script defer src="./benchmark.js?v=public"></script>
-  <script defer src="./citations.js"></script>
+  <script defer src="./citations.js?v=quickstart"></script>
   <script defer src="./examples.js"></script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
   <nav class="site-nav shell" aria-label="Main navigation">
     <a class="brand" href="./" aria-label="RipBench home"><span class="brand-mark" aria-hidden="true">≋</span> RipBench</a>
-    <div><a href="#examples">Examples</a><a href="#leaderboard">Leaderboard</a><a href="#dataset">Dataset</a><a href="#submissions">Submissions</a><a href="#cite">Cite</a></div>
+    <div><a href="#examples">Examples</a><a href="#leaderboard">Leaderboard</a><a href="#dataset">Dataset</a><a href="#quickstart">Quickstart</a><a href="#submissions">Submissions</a><a href="#cite">Cite</a></div>
   </nav>
   <main class="shell" id="content">
     <header class="hero">
@@ -112,9 +112,32 @@
             <p class="section-kicker">Dataset &amp; protocol</p>
             <h2>Dataset and evaluation tools</h2>
             <p>The <a href="https://huggingface.co/datasets/Irikos/RipBench">RipBench v1.2.2 release</a> contains 303,491 video frames in total, with 51,011 sampled and annotated across all six tasks. The release includes videos, sampled frames, annotations, metadata and local evaluation tools. The base license is CC BY-NC 4.0; see the dataset card for per-item terms.</p>
-            <a href="https://huggingface.co/datasets/Irikos/RipBench#evaluation">Read the dataset and evaluation instructions</a>
+            <a href="https://huggingface.co/datasets/Irikos/RipBench#evaluation">Read the dataset and evaluation instructions</a> · <a href="#quickstart">Run the quickstart</a>
         </section>
 
+
+    <section id="quickstart" class="section" aria-labelledby="quickstart-title">
+      <p class="section-kicker">Reproduce a score</p>
+      <h2 id="quickstart-title">Quickstart: score frame classification</h2>
+      <p>Run a validation sanity check with Python 3 and curl. It uses only the public classification annotations (under 400 KB): no account, weights, images, GPU, or extra Python packages.</p>
+      <p>From a new working directory, run:</p>
+      <div class="quickstart-actions">
+        <button type="button" class="action" data-copy="quickstart-commands" data-copy-status="quickstart-status" data-copy-success="Commands copied." hidden>Copy commands</button>
+        <a href="./tools/ripbench_quickstart.py" download>Download the scoring script</a>
+        <span id="quickstart-status" role="status"></span>
+      </div>
+      <pre class="quickstart-code" tabindex="0" aria-label="Quickstart shell commands"><code id="quickstart-commands">curl -fsSLo ripbench_quickstart.py https://ripbench.ai/tools/ripbench_quickstart.py
+HF=https://huggingface.co/datasets/Irikos/RipBench/resolve/6c3027667b399bf812c315793faecd425c061ae0
+curl -fsSLo classification.tar.gz &quot;$HF/labels/classification.tar.gz&quot;
+python3 ripbench_quickstart.py classification.tar.gz</code></pre>
+      <p><strong>Expected result: F₂ = 0.776357.</strong> The example predicts “rip present” for every frame. Its recall is 1.0 because it marks everything positive, not because it learned to detect rip currents. This is a validation sanity check, not a trained model or leaderboard entry.</p>
+      <details class="citation-details quickstart-next">
+        <summary>Score your own model’s predictions</summary>
+        <p>Save a JSON object mapping each validation image basename (including its file extension) to a numeric probability of a rip current between 0 and 1. Include one score per frame. The script checks that the keys match the public validation annotations.</p>
+        <pre class="quickstart-code" tabindex="0"><code>python3 ripbench_quickstart.py classification.tar.gz --predictions predictions.json --threshold 0.5</code></pre>
+        <p>The threshold here is illustrative. For research comparisons, use the evaluation protocol in the paper. These validation scores are not comparable to the test results on the leaderboard.</p>
+      </details>
+    </section>
 
         <section id="submissions" class="section submission">
             <p class="section-kicker">Community evaluation</p>
